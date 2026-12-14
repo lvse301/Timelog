@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Debug APK",
+            "type": "shell",
+            "command": ".\\gradlew.bat clean assembleDebug --stacktrace",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always"
+            },
+            "problemMatcher": "$gradle"
+        },
+        {
+            "label": "Install to Device",
+            "type": "shell",
+            "command": ".\\gradlew.bat installDebug",
+            "dependsOn": "Build Debug APK"
+        },
+        // ===== 新增：Release 相关任务 =====
+        {
+            "label": "Build Release APK",
+            "type": "shell",
+            "command": ".\\gradlew.bat clean assembleRelease --stacktrace",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always"
+            },
+            "problemMatcher": "$gradle"
+        },
+        {
+            "label": "Install Release APK (via adb)",
+            "type": "shell",
+            // "command": "adb install -r app\\build\\outputs\\apk\\release\\app-release-unsigned.apk",
+            "command": "adb install -r app\\build\\outputs\\apk\\release\\app-release.apk",
+            "dependsOn": "Build Release APK",
+            "presentation": {
+                "echo": true,
+                "reveal": "always"
+            }
+        }
+    ]
+}
